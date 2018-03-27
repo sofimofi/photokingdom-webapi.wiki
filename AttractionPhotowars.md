@@ -90,7 +90,7 @@ residentId: integer
   
 ### Response formats  
   
-Example for **api/AttractionPhotowars/{*id*}/details?residentId=27**  
+Example for **api/AttractionPhotowars/15/details?residentId=27**  
 ```javascript
 {
   "residentInPhotowar": 1, // 1 means resident 27 is part of this photowar
@@ -148,7 +148,7 @@ Example for **api/AttractionPhotowars/{*id*}/details?residentId=27**
 }
 ```  
   
-Example for **api/AttractionPhotowars/{*id*}/details?residentId=29**  
+Example for **api/AttractionPhotowars/15/details?residentId=29**  
 ```javascript
 {
   "residentInPhotowar": 0, // 0 means Resident 29 is not part of this photowar
@@ -203,5 +203,137 @@ Example for **api/AttractionPhotowars/{*id*}/details?residentId=29**
   "StartDate": "2018-03-25T02:40:14.097",
   "EndDate": "2018-03-28T02:40:14.097",
   "AttractionId": 51
+}
+```
+  
+## GET api/AttractionPhotowars/{*id*}/AddVote?residentId={*residentId*}&photoUploadId={*photoUploadId*}  
+### Request formats
+id: integer  
+residentId: integer  
+photoUploadId: integer    
+  
+### Response formats  
+  
+Example for **api/AttractionPhotowars/16/AddVote?residentId=27&photoUploadId=31**  
+```javascript
+{
+  "residentInPhotowar": 0,
+  "Attraction": {
+    "Id": 52,
+    "googlePlaceId": "ChIJs6Elz500K4gRT1jWAsHIfGE",
+    "Name": "Casa Loma",
+    "Lat": 43.67803709999999,
+    "Lng": -79.4094439,
+    "IsActive": 1,
+    "CityId": 427
+  },
+  "AttractionPhotowarUploads": [
+    {
+      "residentHasVoted": 1, // Resident 27 vote is added to PhotoUpload 31
+      "Photo": {
+        "Id": 31,
+        "PhotoFilePath": "img/casaloma1.jpg",
+        "Lat": 43.218101501464844,
+        "Lng": -79.989501953125,
+        "ResidentId": 28
+      },
+      "PhotoResidentUserName": "Wonho",
+      "PhotoResidentAvatarImagePath": "img/boy.png",
+      "ResidentVotesCount": 2,
+      "Id": 31,
+      "IsWinner": null,
+      "IsLoser": null,
+      "PhotoId": 31,
+      "AttractionPhotowarId": 16
+    },
+    {
+      "residentHasVoted": 0, // if Resident 27 previously voted for PhotoUpload 32, vote is removed
+      "Photo": {
+        "Id": 32,
+        "PhotoFilePath": "img/casaloma2.jpg",
+        "Lat": 43.218101501464844,
+        "Lng": -79.989501953125,
+        "ResidentId": 29
+      },
+      "PhotoResidentUserName": "Zhihao",
+      "PhotoResidentAvatarImagePath": "img/3.png",
+      "ResidentVotesCount": 0,
+      "Id": 32,
+      "IsWinner": null,
+      "IsLoser": null,
+      "PhotoId": 32,
+      "AttractionPhotowarId": 16
+    }
+  ],
+  "Id": 16,
+  "StartDate": "2018-03-25T02:40:14.12",
+  "EndDate": "2018-03-28T02:40:14.12",
+  "AttractionId": 52
+}
+```
+  
+## GET api/AttractionPhotowars/{*id*}/RemoveVote?residentId={*residentId*}&photoUploadId={*photoUploadId*}  
+### Request formats
+id: integer  
+residentId: integer  
+photoUploadId: integer    
+  
+### Response formats  
+  
+Example for **api/AttractionPhotowars/16/RemoveVote?residentId=27&photoUploadId=31**  
+```javascript
+{
+  "residentInPhotowar": 0,
+  "Attraction": {
+    "Id": 52,
+    "googlePlaceId": "ChIJs6Elz500K4gRT1jWAsHIfGE",
+    "Name": "Casa Loma",
+    "Lat": 43.67803709999999,
+    "Lng": -79.4094439,
+    "IsActive": 1,
+    "CityId": 427
+  },
+  "AttractionPhotowarUploads": [
+    {
+      "residentHasVoted": 0, // Resident 27 vote is removed from Photo Upload 31
+      "Photo": {
+        "Id": 31,
+        "PhotoFilePath": "img/casaloma1.jpg",
+        "Lat": 43.218101501464844,
+        "Lng": -79.989501953125,
+        "ResidentId": 28
+      },
+      "PhotoResidentUserName": "Wonho",
+      "PhotoResidentAvatarImagePath": "img/boy.png",
+      "ResidentVotesCount": 1,
+      "Id": 31,
+      "IsWinner": null,
+      "IsLoser": null,
+      "PhotoId": 31,
+      "AttractionPhotowarId": 16
+    },
+    {
+      "residentHasVoted": 0,
+      "Photo": {
+        "Id": 32,
+        "PhotoFilePath": "img/casaloma2.jpg",
+        "Lat": 43.218101501464844,
+        "Lng": -79.989501953125,
+        "ResidentId": 29
+      },
+      "PhotoResidentUserName": "Zhihao",
+      "PhotoResidentAvatarImagePath": "img/3.png",
+      "ResidentVotesCount": 0,
+      "Id": 32,
+      "IsWinner": null,
+      "IsLoser": null,
+      "PhotoId": 32,
+      "AttractionPhotowarId": 16
+    }
+  ],
+  "Id": 16,
+  "StartDate": "2018-03-25T02:40:14.12",
+  "EndDate": "2018-03-28T02:40:14.12",
+  "AttractionId": 52
 }
 ```
