@@ -16,6 +16,7 @@ id: int
         "AttractionId": 51
       },
       "ResidentVotesCount": 1, // the number of votes for this photo in the AttractionPhotowar
+      "AttractionPhotowarAttractionName": "CN Tower",
       "Id": 30,
       "IsWinner": null,
       "IsLoser": null,
