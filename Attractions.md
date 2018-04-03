@@ -141,6 +141,109 @@ id: string
 }
 ```
 
+## GET api/Attractions/{*id*}/Photowars  
+### Request formats
+id: int  
+  
+### Response formats
+```javascript
+[
+  {
+    "Attraction": null,
+    "AttractionPhotowarUploads": [
+      {
+        "Photo": {
+          "Id": 13,
+          "PhotoFilePath": "img/cntower1.jpg",
+          "Lat": 43.742599487304688,
+          "Lng": -79.487098693847656,
+          "ResidentId": 13
+        },
+        "PhotoResidentUserName": "Sofia",
+        "PhotoResidentAvatarImagePath": "img/girl.png",
+        "ResidentVotesCount": 1,
+        "residentHasVoted": -1,
+        "Id": 17,
+        "IsWinner": null,
+        "IsLoser": null,
+        "PhotoId": 13,
+        "AttractionPhotowarId": 9
+      },
+      {
+        "Photo": {
+          "Id": 14,
+          "PhotoFilePath": "img/cntower2.jpg",
+          "Lat": 43.733600616455078,
+          "Lng": -79.4220962524414,
+          "ResidentId": 14
+        },
+        "PhotoResidentUserName": "Wonho",
+        "PhotoResidentAvatarImagePath": "img/boy.png",
+        "ResidentVotesCount": 1,
+        "residentHasVoted": -1,
+        "Id": 18,
+        "IsWinner": null,
+        "IsLoser": null,
+        "PhotoId": 14,
+        "AttractionPhotowarId": 9
+      }
+    ],
+    "residentInPhotowar": -1,
+    "Id": 9,
+    "StartDate": "2018-04-01T14:35:15.873",
+    "EndDate": "2018-04-04T14:35:15.873",
+    "ExtendedDate": null,
+    "AttractionId": 22
+  },
+  {
+    "Attraction": null,
+    "AttractionPhotowarUploads": [
+      {
+        "Photo": {
+          "Id": 13,
+          "PhotoFilePath": "img/cntower1.jpg",
+          "Lat": 43.742599487304688,
+          "Lng": -79.487098693847656,
+          "ResidentId": 13
+        },
+        "PhotoResidentUserName": "Sofia",
+        "PhotoResidentAvatarImagePath": "img/girl.png",
+        "ResidentVotesCount": 0,
+        "residentHasVoted": -1,
+        "Id": 21,
+        "IsWinner": 0,
+        "IsLoser": 1,
+        "PhotoId": 13,
+        "AttractionPhotowarId": 11
+      },
+      {
+        "Photo": {
+          "Id": 14,
+          "PhotoFilePath": "img/cntower2.jpg",
+          "Lat": 43.733600616455078,
+          "Lng": -79.4220962524414,
+          "ResidentId": 14
+        },
+        "PhotoResidentUserName": "Wonho",
+        "PhotoResidentAvatarImagePath": "img/boy.png",
+        "ResidentVotesCount": 2,
+        "residentHasVoted": -1,
+        "Id": 22,
+        "IsWinner": 1,
+        "IsLoser": 0,
+        "PhotoId": 14,
+        "AttractionPhotowarId": 11
+      }
+    ],
+    "residentInPhotowar": -1,
+    "Id": 11,
+    "StartDate": "2018-03-01T00:00:00",
+    "EndDate": "2018-03-04T00:00:00",
+    "ExtendedDate": null,
+    "AttractionId": 22
+  }
+]
+```
 
 ## GET api/Attractions/mapview?maxLat={*maxLat*}&minLat={*minLat*}&maxLng={*maxLng*}&minLng={*minLng*}  
 ### Request formats
