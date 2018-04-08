@@ -140,6 +140,38 @@ id: string
   "CityId": 427
 }
 ```
+  
+## GET api/Attractions/{*id*}/WinningPhotos  
+### Request formats
+id: int  
+  
+### Response formats
+```javascript  
+[
+  {
+    "ResidentUserName": "Sofia",
+    "ResidentAvatarImagePath": "img/girl.png",
+    "Votes": 2,
+    "WinningDate": "2018-03-09T00:00:00",
+    "Id": 53,
+    "PhotoFilePath": "img/cntower1.jpg",
+    "Lat": 43.742599487304688,
+    "Lng": -79.487098693847656,
+    "ResidentId": 29
+  },
+  {
+    "ResidentUserName": "Wonho",
+    "ResidentAvatarImagePath": "img/boy.png",
+    "Votes": 2,
+    "WinningDate": "2018-03-04T00:00:00",
+    "Id": 54,
+    "PhotoFilePath": "img/cntower2.jpg",
+    "Lat": 43.733600616455078,
+    "Lng": -79.4220962524414,
+    "ResidentId": 30
+  }
+]
+```
 
 ## GET api/Attractions/{*id*}/Photowars  
 ### Request formats
